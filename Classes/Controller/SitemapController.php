@@ -126,6 +126,10 @@ class SitemapController
             if (!$urlParts['host']) {
                 $url = $this->baseURL . ltrim($url, '/');
             }
+
+            // Custom addition by CIC
+            $url = $this->transformUrl($url);
+
             $url = htmlspecialchars($url);
 
             if (isset($this->usedUrls[$url])) {
@@ -152,7 +156,6 @@ class SitemapController
                 $this->fetchAdditionalUrls($additionalPages, $additionalSubpagesOfPages);
             }
         }
-
 
         // creating the XML output
         foreach ($this->usedUrls as $urlData) {
@@ -193,6 +196,22 @@ class SitemapController
         return $content;
     }
 
+
+    /**
+     * This was created to handle a unique situation for one client. The requested URL may differ from the generated
+     * URL, so we tweak it here.
+     * @param $url
+     * @return mixed|string
+     */
+    protected function transformUrl($url) {
+        $generatedURLparsed = parse_url($url);
+        $baseURLparsed = parse_url($this->baseURL);
+
+        if($generatedURLparsed['scheme'] != 'https' || $generatedURLparsed['host'] != $baseURLparsed['host']) {
+            return "https://${baseURLparsed['host']}${generatedURLparsed['path']}";
+        }
+        return $url;
+    }
 
     /**
      * fetches all URLs from existing pages + the subpages (1-level)
