@@ -67,14 +67,14 @@ class SeoModule extends \TYPO3\CMS\Backend\Module\AbstractFunctionModule {
 	 *
 	 * @return	array
 	 */
-	public function init($pObj, $conf) {
+	public function init($pObj) {
 		// load languages
 		$trans = GeneralUtility::makeInstance('TYPO3\\CMS\\Backend\\Configuration\\TranslationConfigurationProvider');
 		$this->sysLanguages = $trans->getSystemLanguages($pObj->id, $GLOBALS['BACK_PATH']);
 		// see if multiple languages exist in the system (array includes more than "0" (default) and "-1" (all))
 		$this->hasAvailableLanguages = (count($this->sysLanguages) > 2);
 
-		parent::init($pObj, $conf);
+		parent::init($pObj);
 	}
 
 	/**
